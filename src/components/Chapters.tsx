@@ -1,15 +1,15 @@
 import { useEffect, useState } from 'react'
-import { ArrowUpRight, CalendarDays, Camera, Flower2, GraduationCap, MapPin, RotateCcw, Share2 } from 'lucide-react'
-import { invitation as event, type Photo } from '../config/invitation'
+import { ArrowUpRight, CalendarCheck, CalendarDays, Flower2, GraduationCap, MapPin, Phone, RotateCcw, Share2 } from 'lucide-react'
+import { invitation as event } from '../config/invitation'
 import { downloadCalendar, eventFormatter, makeCalendar, parseEventDate } from '../lib/calendar'
 import { invitationLink, shareInvitation } from '../lib/share'
+import { RsvpForm } from './RsvpForm'
 
 const graduate = event.graduateName || 'Tên người tốt nghiệp'
 const university = event.university || 'Tên trường đại học'
 const starts = parseEventDate(event.dateTimeISO)
 const ends = parseEventDate(event.endDateTimeISO)
 const location = [event.venue, event.address].filter(Boolean).join(', ')
-const albumFrameStyles = ['lily', 'lantern', 'letter', 'heirloom'] as const
 
 function ChapterLabel({ children }: { children: string }) {
   return <p className="chapter-label" lang="en"><span aria-hidden="true" />{children}<span aria-hidden="true" /></p>
@@ -19,35 +19,32 @@ function ChapterTransition() {
   return <div className="chapter-transition" aria-hidden="true"><span /></div>
 }
 
-function Picture({ src, alt, placeholder, position }: Pick<Photo, 'src' | 'alt' | 'position'> & { placeholder: string }) {
-  const [failed, setFailed] = useState(false)
-  return (
-    <div className="picture-mount">
-      <div className="picture">
-        {src && !failed
-          ? <img src={src} alt={alt || placeholder} loading="lazy" decoding="async" style={{ objectPosition: position }} data-photo={position ? undefined : ''} onError={() => setFailed(true)} />
-          : <div className="picture-placeholder"><Camera size={25} strokeWidth={1.15} /><span>{placeholder}</span></div>}
-      </div>
-    </div>
-  )
+function initials(name: string) {
+  const words = name.trim().split(/\s+/).filter(Boolean)
+  return words.slice(-2).map((word) => Array.from(word)[0]).join('').toLocaleUpperCase('vi-VN')
 }
 
 export function Graduate() {
+  const monogram = initials(event.graduateName)
   return (
     <section className="chapter graduate" id="graduate" aria-labelledby="graduate-title">
       <ChapterTransition />
-      <div className="graduate-layout chapter-inner">
-        <div className="graduate-copy">
+      <div className="chapter-inner">
+        <div className="chapter-heading">
           <ChapterLabel>02 / The Unfolding</ChapterLabel>
           <h2 id="graduate-title" tabIndex={-1} lang="en">A new chapter <em>begins.</em></h2>
-          <p className="graduate-name">{graduate}</p>
-          <p>{university}</p>
-          <p className="class-year" lang="en">Class of {event.graduationYear || '—'}</p>
         </div>
-        <figure className="portrait frame" data-reveal>
-          <Picture src={event.portraitUrl} alt={event.portraitAlt || (event.graduateName ? `Chân dung tốt nghiệp của ${event.graduateName}` : '')} placeholder="Ảnh chân dung tốt nghiệp" />
-          <figcaption><GraduationCap size={19} strokeWidth={1.25} /> <span lang="en">The Graduate</span></figcaption>
-        </figure>
+        <article className="name-card" data-reveal>
+          <div className="monogram" aria-hidden="true">
+            {monogram ? <span>{monogram}</span> : <GraduationCap size={30} strokeWidth={1.1} />}
+          </div>
+          <p className="name-card-kicker" lang="en">The Graduate</p>
+          <p className="name-card-name">{graduate}</p>
+          <div className="name-card-rule" aria-hidden="true"><Flower2 size={16} strokeWidth={1.2} /></div>
+          <p className="name-card-degree">{event.degree || 'Ngành học sẽ được cập nhật'}</p>
+          <p>{university}</p>
+          {event.classYears && <p className="class-year">{event.classYears}</p>}
+        </article>
       </div>
     </section>
   )
@@ -59,18 +56,19 @@ export function Album() {
       <ChapterTransition />
       <div className="chapter-inner">
         <div className="chapter-heading">
-          <ChapterLabel>03 / The Memory Album</ChapterLabel>
+          <ChapterLabel>03 / The Memory Notes</ChapterLabel>
           <h2 id="album-title" lang="en">Little moments,<br /><em>big memories.</em></h2>
           <p>Có những hành trình không được đo bằng thời gian, mà bằng những kỷ niệm ta mang theo.</p>
         </div>
-        <div className="album-grid">
-          {event.photos.map((photo, index) => (
-            <figure className={`frame album-frame album-frame--${albumFrameStyles[index % albumFrameStyles.length]}`} key={index} data-reveal>
-              <Picture {...photo} placeholder={`Ảnh kỷ niệm ${index + 1}`} />
-              <figcaption lang="en">{photo.caption}</figcaption>
-            </figure>
+        <ol className="memory-notes">
+          {event.memories.map((memory, index) => (
+            <li className="memory-note" key={index} data-reveal>
+              <span className="memory-index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+              <p className="memory-title" lang="en">{memory.title}</p>
+              <p className="memory-text">{memory.text}</p>
+            </li>
           ))}
-        </div>
+        </ol>
       </div>
     </section>
   )
@@ -103,7 +101,7 @@ function Countdown({ date }: { date: Date | null }) {
   </dl>
 }
 
-export function Ceremony() {
+export function Ceremony({ guest }: { guest: string }) {
   const dateLabel = starts && eventFormatter({ dateStyle: 'full' }, event.timeZone).format(starts)
   const timeLabel = starts && eventFormatter({ hour: '2-digit', minute: '2-digit', timeZoneName: 'short' }, event.timeZone).format(starts)
   const calendarReady = starts && ends && ends > starts
@@ -114,8 +112,9 @@ export function Ceremony() {
       <div className="invitation-card">
         <Flower2 className="card-flower" size={35} strokeWidth={1} />
         <ChapterLabel>04 / The Special Day</ChapterLabel>
-        <h2 id="ceremony-title" lang="en">Save the <em>Date</em></h2>
+        <h2 id="ceremony-title" tabIndex={-1} lang="en">Save the <em>Date</em></h2>
         <p className="ceremony-subtitle" lang="en">Graduation Ceremony</p>
+        {guest && <p className="ceremony-guest">Trân trọng kính mời<strong className="guest-name">{guest}</strong>đến chung vui trong lễ tốt nghiệp của</p>}
         <div className="graduate-details">
           <p className="graduate-name">{graduate}</p>
           <p>{university}</p>
@@ -125,6 +124,7 @@ export function Ceremony() {
         <dl className="event-details">
           <div><CalendarDays size={20} /><dt>Giờ bắt đầu</dt><dd>{timeLabel || 'Đang cập nhật'}</dd></div>
           <div><MapPin size={20} /><dt>Địa điểm</dt><dd>{event.venue || 'Đang cập nhật'}<br />{event.address || 'Địa chỉ sẽ được cập nhật'}</dd></div>
+          {event.contactPhone && <div><Phone size={20} /><dt>Liên hệ</dt><dd><a className="contact-phone" href={`tel:${event.contactPhone.replace(/[^\d+]/g, '')}`}>{event.contactPhone}</a></dd></div>}
         </dl>
         <Countdown date={starts} />
         <div className="button-row">
@@ -140,9 +140,10 @@ export function Ceremony() {
   )
 }
 
-export function Closing({ onReplay }: { onReplay: () => void }) {
+export function Closing({ guest, onReplay, onChangeName }: { guest: string; onReplay: () => void; onChangeName: () => void }) {
   const [feedback, setFeedback] = useState('')
   const [manualUrl, setManualUrl] = useState('')
+  const [rsvpOpen, setRsvpOpen] = useState(false)
 
   async function share() {
     let url: string
@@ -163,17 +164,17 @@ export function Closing({ onReplay }: { onReplay: () => void }) {
         <Flower2 className="closing-flower" size={48} strokeWidth={0.85} />
         <ChapterLabel>05 / With Love</ChapterLabel>
         <h2 id="closing-title" lang="en">See you <em>there.</em></h2>
-        <div className="closing-letter">{event.invitationMessage.map((paragraph, index) => <p key={index}>{paragraph}</p>)}</div>
+        <div className="closing-letter">{guest && <p className="closing-salutation">Thân gửi {guest},</p>}{event.invitationMessage.map((paragraph, index) => <p key={index}>{paragraph}</p>)}</div>
         <div className="button-row">
-          {event.rsvpUrl
-            ? <a className="button primary" href={event.rsvpUrl} target="_blank" rel="noopener noreferrer" aria-label="Mình sẽ đến (mở biểu mẫu bên ngoài)">Mình sẽ đến <ArrowUpRight size={17} /></a>
-            : <button className="button primary" disabled>Mình sẽ đến</button>}
+          <button className="button primary" type="button" aria-expanded={rsvpOpen} aria-controls="rsvp-form"
+            onClick={() => setRsvpOpen((open) => !open)}><CalendarCheck size={17} /> Mình sẽ đến</button>
           <button className="button secondary" onClick={share}><Share2 size={17} /> Chia sẻ thư mời</button>
         </div>
-        {!event.rsvpUrl && <p className="form-note">Biểu mẫu xác nhận sẽ được cập nhật.</p>}
+        <div id="rsvp-form" hidden={!rsvpOpen}>{rsvpOpen && <RsvpForm guest={guest} />}</div>
         <div role="status" className="share-status">{feedback}</div>
         {manualUrl && <input className="share-url" aria-label="Đường dẫn thư mời" value={manualUrl} readOnly onFocus={(e) => e.currentTarget.select()} />}
         <button className="text-link replay" onClick={() => { setFeedback(''); setManualUrl(''); onReplay() }}><RotateCcw size={15} /> Xem lại từ đầu</button>
+        <button className="text-link change-name" onClick={() => { setFeedback(''); setManualUrl(''); onChangeName() }}>Không phải {guest || 'bạn'}? Đổi tên</button>
       </div>
     </section>
   )

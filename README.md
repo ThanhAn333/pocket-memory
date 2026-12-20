@@ -1,6 +1,6 @@
-# Pocket Memories
+# The Next Chapter
 
-Pocket Memories is a mobile-first graduation invitation told in five chapters. The React and TypeScript site builds to static files with Vite.
+The Next Chapter is a mobile-first graduation invitation told in five chapters. The React and TypeScript site builds to static files with Vite.
 
 ## Run locally
 
@@ -11,7 +11,7 @@ npm ci
 npm run dev
 ```
 
-Open the local URL printed by Vite. Add `?to=Minh%20Anh` to preview a personalized greeting. Use `npm run build` and `npm run preview` to check the production output.
+Open the local URL printed by Vite. Each guest types their name on the first screen; the field starts empty, the name is not saved, and the open button stays disabled until a name is entered. Use `npm run build` and `npm run preview` to check the production output.
 
 ## Configure the invitation
 
@@ -19,17 +19,29 @@ Edit [src/config/invitation.ts](src/config/invitation.ts).
 
 - Fill in the graduate name, university, degree, year, venue, and full address.
 - Set `dateTimeISO` and `endDateTimeISO` to ISO 8601 datetimes with explicit offsets, such as `2030-06-21T09:00:00+07:00`. Set `timeZone` to the IANA time zone for display. Use an end time after the start time to enable the calendar download.
-- Set `mapUrl` to a Google Maps link and `rsvpUrl` to the public RSVP form. Blank URLs leave those actions disabled.
-- Place optimized WebP or AVIF photos in `public/` and use paths such as `/photos/portrait.webp`. Set `portraitUrl`, `portraitAlt`, and three to six entries in `photos`. Give each photo a meaningful description and caption. The portrait frame crops to 4:5 and album frames to 4:3. An optional CSS `position` on each album photo preserves a specific crop.
+- Set `mapUrl` to a Google Maps link and `rsvpEndpoint` to the RSVP web app URL (see below). A blank map link disables the map button; a blank endpoint keeps the RSVP form's send button disabled.
+- Edit `memories` to write the memory notes. Each note has a short English `title` and a Vietnamese `text`. Four notes suit the two-column layout. The site uses no photos; the graduate chapter shows a name card with a monogram made from the last two words of `graduateName`.
 - The background track is [Hứa by JGKiD, with a beat by Lion Riddims](https://soundcloud.com/jgkid/hua), shared by the artist under [CC BY-NC-SA](https://creativecommons.org/licenses/by-nc-sa/3.0/). The recording is used in full. Set `musicUrl` to change or remove it. If the browser blocks playback on load, the page retries on the first click or tap.
 - Edit `invitationMessage` to customize the closing paragraphs.
 - Set `siteUrl` to the production HTTPS URL so the build emits absolute social image metadata and guests share the canonical link. Keep the included preview or change `shareImageUrl`. Shared URLs omit the guest name.
 
 The starter configuration uses placeholders until the event details and personal media are supplied.
 
+## RSVP sheet
+
+The **Mình sẽ đến** button opens a form that sends each reply to a Google Sheet through a Google Apps Script web app. Each reply becomes a row with the time, the guest's name, and an optional message.
+
+1. Create a Google Sheet, then open **Extensions → Apps Script**.
+2. Replace the editor contents with [google-apps-script/rsvp.gs](google-apps-script/rsvp.gs) and save.
+3. Choose **Deploy → New deployment**, select the **Web app** type, set **Execute as** to *Me* and **Who has access** to *Anyone*, then deploy and authorize the script.
+4. Copy the web app URL ending in `/exec` into `rsvpEndpoint` in the invitation configuration.
+5. Open the URL in a browser to check it: it should show `{"ok":true,"service":"rsvp"}`. The `RSVP` tab appears with the first reply.
+
+After changing the script, use **Deploy → Manage deployments → Edit → New version** so the same URL serves the new code.
+
 ## Project structure
 
-- `src/components/` contains the five chapters, including the layered envelope and its opening state.
+- `src/components/` contains the five chapters, including the layered envelope, the graduate name card, and the memory notes.
 - `src/hooks/useMotion.ts` contains the responsive GSAP effects.
 - `src/lib/` contains date, calendar, and sharing utilities.
 - `src/index.css` contains shared tokens and `src/App.css` contains chapter layouts.

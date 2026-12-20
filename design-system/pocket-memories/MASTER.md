@@ -1,4 +1,4 @@
-# Pocket Memories design system
+# The Next Chapter design system
 
 The UI UX Pro Max searches informed the editorial grid, paper treatment, mobile storytelling, Vietnamese font pairing, and reduced-motion behavior. The project brief sets the final colors and fonts.
 

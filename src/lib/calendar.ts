@@ -39,8 +39,8 @@ export function makeCalendar(start: Date, end: Date, name: string, location: str
   const summary = name ? `Lễ tốt nghiệp – ${name}` : 'Lễ tốt nghiệp'
   const eventKey = encodeURIComponent(summary).replaceAll('%', '').slice(0, 64)
   return [
-    'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Pocket Memories//Graduation Invitation//VI',
-    'CALSCALE:GREGORIAN', 'BEGIN:VEVENT', `UID:${utc(start)}-${eventKey}@pocket-memories`,
+    'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//The Next Chapter//Graduation Invitation//VI',
+    'CALSCALE:GREGORIAN', 'BEGIN:VEVENT', `UID:${utc(start)}-${eventKey}@the-next-chapter`,
     `DTSTAMP:${utc(now)}`, `DTSTART:${utc(start)}`, `DTEND:${utc(end)}`,
     `SUMMARY:${escapeText(summary)}`, `LOCATION:${escapeText(location)}`,
     'END:VEVENT', 'END:VCALENDAR', '',
@@ -51,7 +51,7 @@ export function downloadCalendar(content: string) {
   const url = URL.createObjectURL(new Blob([content], { type: 'text/calendar;charset=utf-8' }))
   const link = document.createElement('a')
   link.href = url
-  link.download = 'pocket-memories.ics'
+  link.download = 'the-next-chapter.ics'
   document.body.append(link)
   link.click()
   link.remove()

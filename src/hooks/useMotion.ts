@@ -31,11 +31,7 @@ function animateChapter(chapter: HTMLElement) {
 export function useStoryMotion(scope: RefObject<HTMLElement | null>, replay: number) {
   useGSAP(() => {
     const media = gsap.matchMedia()
-    media.add({
-      motion: '(prefers-reduced-motion: no-preference)',
-      desktop: '(min-width: 768px)',
-    }, ({ conditions }) => {
-      if (!conditions?.motion) return
+    media.add('(prefers-reduced-motion: no-preference)', () => {
       gsap.from('[data-intro]', { y: 12, opacity: 0.45, duration: 0.7, stagger: 0.08, ease: 'power2.out' })
       gsap.utils.toArray<HTMLElement>('main > .chapter', scope.current).forEach(animateChapter)
       gsap.utils.toArray<HTMLElement>('[data-reveal]', scope.current).forEach((element) => {
@@ -44,20 +40,6 @@ export function useStoryMotion(scope: RefObject<HTMLElement | null>, replay: num
           y: 22, opacity: 0.5, duration: 0.75, ease: 'power2.out',
           scrollTrigger: { trigger: element, start: 'top 90%', once: true },
         })
-      })
-      gsap.utils.toArray<HTMLElement>('[data-photo]', scope.current).forEach((element) => {
-        if (element.getBoundingClientRect().top >= window.innerHeight * 0.9) {
-          gsap.from(element, {
-            clipPath: 'inset(7% 0 7% 0)', duration: 0.75, ease: 'power2.out',
-            scrollTrigger: { trigger: element, start: 'top 88%', once: true },
-          })
-        }
-        if (conditions.desktop) {
-          gsap.fromTo(element, { objectPosition: '50% 44%' }, {
-            objectPosition: '50% 56%', ease: 'none',
-            scrollTrigger: { trigger: element, start: 'top bottom', end: 'bottom top', scrub: true },
-          })
-        }
       })
     })
     return () => media.revert()

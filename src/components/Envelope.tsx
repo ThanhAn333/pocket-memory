@@ -1,11 +1,11 @@
 import { useRef, useState } from 'react'
-import { ArrowDown, ArrowUpRight, Flower2, MailOpen } from 'lucide-react'
+import { ArrowUpRight, Flower2, MailOpen } from 'lucide-react'
 import gsap from 'gsap'
 import { useGSAP } from '@gsap/react'
 
 type Phase = 'closed' | 'opening' | 'opened'
 
-export function Envelope({ guest, onOpen }: { guest: string; onOpen: () => void }) {
+export function Envelope({ guest, onOpen, onSkip }: { guest: string; onOpen: () => void; onSkip: () => void }) {
   const scope = useRef<HTMLDivElement>(null)
   const phase = useRef<Phase>('closed')
   const timeline = useRef<gsap.core.Timeline | null>(null)
@@ -54,6 +54,7 @@ export function Envelope({ guest, onOpen }: { guest: string; onOpen: () => void 
     }
     phase.current = 'opened'
     setState('opened')
+    onSkip()
   }
 
   return (
@@ -61,11 +62,11 @@ export function Envelope({ guest, onOpen }: { guest: string; onOpen: () => void 
       <div className="stationery" data-intro>
         <div className="stationery-rule" aria-hidden="true" />
         <button className="envelope-button" type="button" onClick={open} aria-disabled={state === 'opening'}
-          aria-controls="graduate" aria-label={state === 'opened' ? 'Xem phần giới thiệu' : 'Mở phong thư'}>
+          aria-label={state === 'opened' ? 'Đọc thư mời' : 'Mở phong thư'}>
           <span className="envelope" aria-hidden="true">
             <span className="envelope-shadow" />
             <span className="envelope-back" />
-            <span className="letter"><Flower2 size={20} /><span>A Letter to Remember</span></span>
+            <span className="letter"><Flower2 size={20} /><span>A Letter to Remember</span>{guest && <span className="letter-to">Gửi {guest}</span>}</span>
             <span className="envelope-pocket" />
             <span className="flap" />
             <span className="wax"><Flower2 size={25} strokeWidth={1.1} /></span>
@@ -74,12 +75,11 @@ export function Envelope({ guest, onOpen }: { guest: string; onOpen: () => void 
         <span className="stationery-note" lang={guest ? 'vi' : 'en'}>{guest ? `Thân gửi ${guest}` : 'A letter to remember'}</span>
       </div>
       <div className="hero-actions" data-intro>
-        <button className="button primary" type="button" onClick={open} aria-disabled={state === 'opening'} aria-controls="graduate">
+        <button className="button primary" type="button" onClick={open} aria-disabled={state === 'opening'}>
           <MailOpen size={17} /> {state === 'closed' ? 'Chạm để mở thư' : state === 'opening' ? 'Đang mở thư…' : 'Đọc thư mời'}
         </button>
-        <a className="text-link" href="#ceremony" onClick={skip}>Xem thông tin ngay <ArrowUpRight size={15} /></a>
+        <button className="text-link" type="button" onClick={skip}>Xem thông tin ngay <ArrowUpRight size={15} /></button>
       </div>
-      <a className="scroll-cue" href="#graduate" aria-label="Cuộn đến phần giới thiệu"><ArrowDown size={17} /></a>
     </div>
   )
 }

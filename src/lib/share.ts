@@ -8,7 +8,7 @@ export function invitationLink(siteUrl: string) {
 export async function shareInvitation(url: string) {
   if (navigator.share) {
     try {
-      await navigator.share({ title: 'Pocket Memories', text: 'Một lời mời tốt nghiệp dành cho bạn.', url })
+      await navigator.share({ title: 'The Next Chapter', text: 'Một lời mời tốt nghiệp dành cho bạn.', url })
       return ''
     } catch (error) {
       if (error instanceof DOMException && error.name === 'AbortError') return ''
