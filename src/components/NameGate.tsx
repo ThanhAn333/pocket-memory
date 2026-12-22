@@ -1,6 +1,7 @@
 import { useRef, useState, type FormEvent } from 'react'
 import { Flower2, MailOpen } from 'lucide-react'
 import gsap from 'gsap'
+import { AmbientEffects } from './AmbientEffects'
 
 export const MAX_NAME_LENGTH = 60
 
@@ -8,7 +9,7 @@ export function cleanName(value: string) {
   return Array.from(value.trim().replace(/\s+/g, ' ')).slice(0, MAX_NAME_LENGTH).join('')
 }
 
-export function NameGate({ onEnter }: { onEnter: (name: string) => void }) {
+export function NameGate({ onEnter, ambientEffects }: { onEnter: (name: string) => void; ambientEffects: boolean }) {
   const gate = useRef<HTMLDivElement>(null)
   const leaving = useRef(false)
   const [name, setName] = useState('')
@@ -32,6 +33,7 @@ export function NameGate({ onEnter }: { onEnter: (name: string) => void }) {
 
   return (
     <div ref={gate} className="name-gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+      <AmbientEffects enabled={ambientEffects} />
       <form className="gate-card" onSubmit={submit} noValidate>
         <span className="gate-seal" aria-hidden="true"><Flower2 size={26} strokeWidth={1.1} /></span>
         <p className="chapter-label" lang="en"><span aria-hidden="true" />The Next Chapter<span aria-hidden="true" /></p>
