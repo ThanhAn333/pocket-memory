@@ -29,6 +29,6 @@ export const invitation = {
     'Ngày tốt nghiệp sẽ càng ý nghĩa hơn khi có những người thân yêu ở bên cạnh.',
     'Mình rất mong được gặp bạn!',
   ],
-  siteUrl: '',
-  shareImageUrl: '/social-preview.png',
+  siteUrl: 'https://thumoitotnghiepthanhan.vercel.app/',
+  shareImageUrl: '/anhtotnghiep.jpg',
 }
