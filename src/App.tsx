@@ -174,7 +174,7 @@ function App() {
 
   return (<>
     {stage === 'name' && <NameGate onEnter={enter} />}
-    <div ref={story} id="top" inert={stage === 'name'}>
+    <div ref={story} id="top" data-ambient={ambientEffects ? 'on' : 'off'} inert={stage === 'name'}>
       <AmbientEffects enabled={ambientEffects} />
       {stage === 'letter' && <a className="skip-link" href="#ceremony">Đến thông tin buổi lễ</a>}
       <header className="site-header">

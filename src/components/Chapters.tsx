@@ -15,8 +15,13 @@ function ChapterLabel({ children }: { children: string }) {
   return <p className="chapter-label" lang="en"><span aria-hidden="true" />{children}<span aria-hidden="true" /></p>
 }
 
-function ChapterTransition() {
-  return <div className="chapter-transition" aria-hidden="true"><span /></div>
+function ChapterEffects() {
+  return <>
+    <div className="chapter-transition" aria-hidden="true"><span /></div>
+    <div className="chapter-bubbles" aria-hidden="true">
+      <span /><span /><span /><span /><span /><span />
+    </div>
+  </>
 }
 
 function initials(name: string) {
@@ -28,7 +33,7 @@ export function Graduate() {
   const monogram = initials(event.graduateName)
   return (
     <section className="chapter graduate" id="graduate" aria-labelledby="graduate-title">
-      <ChapterTransition />
+      <ChapterEffects />
       <div className="chapter-inner">
         <div className="chapter-heading">
           <ChapterLabel>02 / The Unfolding</ChapterLabel>
@@ -53,7 +58,7 @@ export function Graduate() {
 export function Album() {
   return (
     <section className="chapter album" id="memories" aria-labelledby="album-title">
-      <ChapterTransition />
+      <ChapterEffects />
       <div className="chapter-inner">
         <div className="chapter-heading">
           <ChapterLabel>03 / The Memory Notes</ChapterLabel>
@@ -108,7 +113,7 @@ export function Ceremony({ guest }: { guest: string }) {
 
   return (
     <section className="chapter ceremony" id="ceremony" aria-labelledby="ceremony-title">
-      <ChapterTransition />
+      <ChapterEffects />
       <div className="invitation-card">
         <Flower2 className="card-flower" size={35} strokeWidth={1} />
         <ChapterLabel>04 / The Special Day</ChapterLabel>
@@ -159,7 +164,7 @@ export function Closing({ guest, onReplay, onChangeName }: { guest: string; onRe
 
   return (
     <section className="chapter closing" id="rsvp" aria-labelledby="closing-title">
-      <ChapterTransition />
+      <ChapterEffects />
       <div className="chapter-inner">
         <Flower2 className="closing-flower" size={48} strokeWidth={0.85} />
         <ChapterLabel>05 / With Love</ChapterLabel>

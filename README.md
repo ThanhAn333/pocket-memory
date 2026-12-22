@@ -21,7 +21,8 @@ Edit [src/config/invitation.ts](src/config/invitation.ts).
 - Set `dateTimeISO` and `endDateTimeISO` to ISO 8601 datetimes with explicit offsets, such as `2030-06-21T09:00:00+07:00`. Set `timeZone` to the IANA time zone for display. Use an end time after the start time to enable the calendar download.
 - Set `mapUrl` to a Google Maps link and `rsvpEndpoint` to the RSVP web app URL (see below). A blank map link disables the map button; a blank endpoint keeps the RSVP form's send button disabled.
 - Edit `memories` to write the memory notes. Each note has a short English `title` and a Vietnamese `text`. Four notes suit the two-column layout. The site uses no photos; the graduate chapter shows a name card with a monogram made from the last two words of `graduateName`.
-- The background track is [Hứa by JGKiD, with a beat by Lion Riddims](https://soundcloud.com/jgkid/hua), shared by the artist under [CC BY-NC-SA](https://creativecommons.org/licenses/by-nc-sa/3.0/). The recording is used in full. Set `musicUrl` to change or remove it. If the browser blocks playback on load, the page retries on the first click or tap.
+- The background track is the supplied `public/dam-ruc-ro.mp3`. Set `musicUrl` to change or remove it. If the browser blocks playback on load, the page retries on the first click or tap.
+- The included [Hứa by JGKiD, with a beat by Lion Riddims](https://soundcloud.com/jgkid/hua) recording is shared under [CC BY-NC-SA](https://creativecommons.org/licenses/by-nc-sa/3.0/).
 - Edit `invitationMessage` to customize the closing paragraphs.
 - Set `siteUrl` to the production HTTPS URL so the build emits absolute social image metadata and guests share the canonical link. Keep the included preview or change `shareImageUrl`. Shared URLs omit the guest name.
 

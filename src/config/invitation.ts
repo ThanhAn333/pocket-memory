@@ -22,7 +22,7 @@ export const invitation = {
     { title: 'Growing, together.', text: 'Bạn bè, thầy cô và những người đã luôn ở bên cạnh.' },
     { title: 'One beautiful chapter.', text: 'Khép lại một chương, mở ra một hành trình mới.' },
   ] as Memory[],
-  musicUrl: '/hua-jgkid.m4a',
+  musicUrl: '/dam-ruc-ro.mp3',
   invitationMessage: [
     'Thanh xuân là một hành trình thật đẹp.',
     'Cảm ơn vì đã trở thành một phần trong những năm tháng đáng nhớ của mình.',
