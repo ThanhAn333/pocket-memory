@@ -5,6 +5,7 @@ export type Memory = {
 
 export const invitation = {
   graduateName: 'Nguyễn Thành An',
+  avatarUrl: '/avatar.jpg',
   university: 'Trường Đại học Công nghệ Kỹ thuật TP. Hồ Chí Minh',
   degree: 'Ngành Kỹ thuật Dữ liệu',
   classYears: 'Khóa 2022 – 2026',

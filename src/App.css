@@ -290,6 +290,7 @@
   font: italic 600 2rem/1 var(--font-display);
   letter-spacing: .02em;
 }
+.monogram img { width: 74px; height: 74px; border-radius: 50%; object-fit: cover; }
 .name-card-kicker {
   color: var(--deep-sage);
   font-size: .67rem;

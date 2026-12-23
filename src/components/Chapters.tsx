@@ -41,7 +41,9 @@ export function Graduate() {
         </div>
         <article className="name-card" data-reveal>
           <div className="monogram" aria-hidden="true">
-            {monogram ? <span>{monogram}</span> : <GraduationCap size={30} strokeWidth={1.1} />}
+            {event.avatarUrl
+              ? <img src={event.avatarUrl} alt="" width={74} height={74} />
+              : monogram ? <span>{monogram}</span> : <GraduationCap size={30} strokeWidth={1.1} />}
           </div>
           <p className="name-card-kicker" lang="en">The Graduate</p>
           <p className="name-card-name">{graduate}</p>
